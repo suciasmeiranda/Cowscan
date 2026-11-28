@@ -5,9 +5,6 @@ Aplikasi web berbasis **Streamlit** untuk mengklasifikasikan foto kulit sapi ke 
 > Stack: Streamlit · TensorFlow / Keras · CNN · Python
 
 
-![Uploading Screenshot 2026-11-29 at 01.53.50.png…]()
-
-
 ---
 
 ## 🔍 Ringkasan
@@ -217,4 +214,4 @@ Aplikasi ini dibuat sebagai project pembelajaran keras dan computer vision. Pred
 
 Untuk pertanyaan atau saran, silakan hubungi pembuat project melalui linkedin Suci Asmeiranda dan Team.
 
-> 📩 **Catatan:** untuk detail proses, dataset, dan **hasil training machine learning**, silakan menghubungi pembuat project melalui **LinkedIn** (Suci Asmeiranda dan tim).
+> 📩 **Catatan:** untuk detail proses, dataset, dan **hasil training machine learning**, silakan menghubungi pembuat project melalui **LinkedIn** ([Suci Asmeiranda ](https://id.linkedin.com/in/suci-asmeiranda)dan tim).
