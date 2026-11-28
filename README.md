@@ -4,6 +4,10 @@ Aplikasi web berbasis **Streamlit** untuk mengklasifikasikan foto kulit sapi ke 
 
 > Stack: Streamlit · TensorFlow / Keras · CNN · Python
 
+
+![Uploading Screenshot 2026-11-29 at 01.53.50.png…]()
+
+
 ---
 
 ## 🔍 Ringkasan
