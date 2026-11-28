@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Streamlit & tooling
+.streamlit/
+*.log
+.ipynb_checkpoints/
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
+
+# Catatan: model_sapi_cnn.h5 sengaja TIDAK di-ignore.
+# Penanganan Git LFS / host eksternal menyusul.

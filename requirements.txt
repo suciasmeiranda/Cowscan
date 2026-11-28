@@ -1,0 +1,5 @@
+# Versi yang sudah diuji saat pengembangan (Python 3.13 / Anaconda, macOS arm64)
+streamlit==1.51.0
+tensorflow==2.21.0
+numpy==2.3.5
+pillow==12.0.0
