@@ -4,6 +4,10 @@ Aplikasi web berbasis **Streamlit** untuk mengklasifikasikan foto kulit sapi ke 
 
 > Stack: Streamlit · TensorFlow / Keras · CNN · Python
 
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.51-FF4B4B?logo=streamlit&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-FF6F00?logo=tensorflow&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 ---
 
@@ -32,7 +36,9 @@ Peternakan bisa mengalami kerugian besar kalau penyakit kulit terdeteksi terlamb
 - Tampilan responsif di desktop maupun ponsel
 - Disclaimer bahwa hasil **bukan pengganti diagnosis dokter hewan**
 
-<!-- 📸 TODO: tambahkan screenshot UI di sini, misalnya: ![Tampilan aplikasi](docs/app-preview.png) -->
+### Tampilan aplikasi
+
+![Tampilan aplikasi SapiSehat](docs/app-preview.png)
 
 ---
 
@@ -43,6 +49,13 @@ Peternakan bisa mengalami kerugian besar kalau penyakit kulit terdeteksi terlamb
 - Total **1.127 gambar**, terbagi menjadi 2 kelas: `Sakit` dan `Sehat`.
 - Split validation `0.2` dengan `seed=123` → **902 gambar training** dan **225 gambar validasi**.
 - Dataset **tidak disertakan** di repository ini. Letakkan folder dataset sendiri dan sesuaikan `DATA_DIR` di notebook training.
+- Struktur folder yang diharapkan:
+
+```text
+dataset/
+├── Sakit/
+└── Sehat/
+```
 
 ### Preprocessing
 
@@ -101,8 +114,9 @@ pillow      12.0.0
 ### Langkah
 
 ```bash
-# 1. Masuk ke folder project
-cd "/path/ke/folder/Cowscan"
+# 1. Clone repository dan masuk ke folder project
+git clone https://github.com/suciasmeiranda/Cowscan.git
+cd Cowscan
 
 # 2. (Opsional tapi disarankan) buat virtual environment
 python -m venv venv
@@ -160,6 +174,8 @@ Ini tidak mengubah logika aplikasi, hanya menyamakan versi dependency.
 ├── train_model.ipynb     # Notebook training + grafik akurasi
 ├── requirements.txt      # Dependency yang sudah diuji
 ├── .gitignore            # File yang tidak ikut di-commit
+├── docs/
+│   └── app-preview.png   # Screenshot tampilan aplikasi
 └── README.md             # Dokumentasi ini
 ```
 
@@ -183,7 +199,8 @@ Ini tidak mengubah logika aplikasi, hanya menyamakan versi dependency.
 - [ ] Simpan model memakai **Git LFS** atau host eksternal (GitHub Release / Drive / Hugging Face)
 - [ ] Bersihkan output notebook, ganti path dataset ke path relatif
 - [ ] Tambah data augmentation, early stopping, dan/atau transfer learning untuk mengurangi overfitting
-- [ ] Tambah screenshot/demo dan deploy ke Streamlit Community Cloud
+- [x] Tambah screenshot UI
+- [ ] Deploy ke Streamlit Community Cloud (opsional)
 - [ ] Tambah contoh gambar uji untuk memudahkan orang mencoba aplikasi
 
 ---
@@ -204,6 +221,12 @@ Setelah itu, sesuaikan `load_my_model()` di `app.py` jika model akhirnya disimpa
 
 ---
 
+## 📄 Lisensi
+
+Project ini menggunakan lisensi **MIT**. Detailnya ada di file [LICENSE](LICENSE) © 2026 Suci.
+
+---
+
 ## ⚖️ Disclaimer
 
 Aplikasi ini dibuat sebagai project pembelajaran keras dan computer vision. Prediksi yang ditampilkan bersifat eksperimental dan **tidak boleh dijadikan satu-satunya dasar keputusan medis atau penanganan penyakit hewan**. Selalu konsultasikan ke dokter hewan untuk diagnosis dan penanganan yang tepat.
@@ -212,6 +235,6 @@ Aplikasi ini dibuat sebagai project pembelajaran keras dan computer vision. Pred
 
 ## 🙋 Kontak
 
-Untuk pertanyaan atau saran, silakan hubungi pembuat project melalui linkedin Suci Asmeiranda dan Team.
+Untuk pertanyaan atau saran, silakan hubungi pembuat project melalui LinkedIn Suci Asmeiranda dan Team.
 
-> 📩 **Catatan:** untuk detail proses, dataset, dan **hasil training machine learning**, silakan menghubungi pembuat project melalui **LinkedIn** ([Suci Asmeiranda ](https://id.linkedin.com/in/suci-asmeiranda)dan tim).
+> 📩 **Catatan:** untuk detail proses, dataset, dan **hasil training machine learning**, silakan menghubungi pembuat project melalui **LinkedIn** ([Suci Asmeiranda](https://id.linkedin.com/in/suci-asmeiranda) dan tim).
