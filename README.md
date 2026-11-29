@@ -160,22 +160,6 @@ Ini tidak mengubah logika aplikasi, hanya menyamakan versi dependency.
 
 ---
 
-## 📁 Struktur project
-
-```text
-.
-├── app.py               # Aplikasi Streamlit (UI + inference)
-├── model_sapi_cnn.h5     # Model CNN hasil training (~52 MB)
-├── train_model.ipynb     # Notebook training + grafik akurasi
-├── requirements.txt      # Dependency yang sudah diuji
-├── .gitignore            # File yang tidak ikut di-commit
-├── docs/
-│   └── app-preview.png   # Screenshot tampilan aplikasi
-└── README.md             # Dokumentasi ini
-```
-
----
-
 ## ⚠️ Batasan
 
 - Model masih **overfit** dan belum dioptimalkan untuk produksi.
@@ -186,17 +170,6 @@ Ini tidak mengubah logika aplikasi, hanya menyamakan versi dependency.
 - Hasil aplikasi **bukan pengganti pemeriksaan dan diagnosis dokter hewan**.
 
 ---
-
-## 🔧 Rencana perbaikan
-
-- [x] Pisahkan dependency ke `requirements.txt` dan tambahkan `.gitignore`
-- [x] Rename file menjadi `app.py` dan `train_model.ipynb`
-- [ ] Simpan model memakai **Git LFS** atau host eksternal (GitHub Release / Drive / Hugging Face)
-- [ ] Bersihkan output notebook, ganti path dataset ke path relatif
-- [ ] Tambah data augmentation, early stopping, dan/atau transfer learning untuk mengurangi overfitting
-- [x] Tambah screenshot UI
-- [ ] Deploy ke Streamlit Community Cloud (opsional)
-- [ ] Tambah contoh gambar uji untuk memudahkan orang mencoba aplikasi
 
 ---
 
