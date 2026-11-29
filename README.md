@@ -2,7 +2,17 @@
 
 Aplikasi web berbasis **Streamlit** yang mengklasifikasikan foto kulit sapi menjadi **Sakit** atau **Sehat** menggunakan **Convolutional Neural Network (CNN)** untuk mengenali gejala **Dermatophilosis**.
 
-![Tampilan aplikasi CowScan](docs/app-preview.png)
+## 🎬 Demo
+
+**1. Unggah foto kulit sapi**
+
+![Tampilan awal CowScan](docs/demo-1-upload.png)
+
+**2. Lihat hasil prediksi**
+
+![Hasil deteksi CowScan](docs/demo-2-hasil.png)
+
+Contoh gambar yang diunggah: [Dermatophilosis-steer.jpg](https://commons.wikimedia.org/wiki/File:Dermatophilosis-steer.jpg) © Alan R Walker, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ---
 
