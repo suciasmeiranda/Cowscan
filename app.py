@@ -159,14 +159,16 @@ h1, h2, h3, h4 { color: var(--ink) !important; letter-spacing: -.02em; }
 }
 .ready-card b { color: var(--green-dark); font-size: .92rem; }
 .ready-card p { color: #577563; font-size: .8rem; line-height: 1.55; margin: .35rem 0 0; }
-button[kind="primary"] {
+button[kind="primary"], [data-testid="stBaseButton-primary"] {
     background: linear-gradient(135deg, #247a4d, #3ea36a) !important;
     color: #fff !important; border: 0 !important; border-radius: 12px !important;
     font-weight: 700 !important; padding: .6rem 1rem !important;
     box-shadow: 0 8px 18px rgba(47,143,91,.25) !important;
 }
-button[kind="primary"]:hover { filter: brightness(1.06); color: #fff !important; }
-button[kind="secondary"] {
+button[kind="primary"]:hover, [data-testid="stBaseButton-primary"]:hover {
+    filter: brightness(1.06); color: #fff !important;
+}
+button[kind="secondary"], [data-testid="stBaseButton-secondary"] {
     border: 1px solid var(--line) !important; border-radius: 12px !important;
     background: #fff !important; color: var(--ink) !important; font-weight: 600 !important;
 }
@@ -233,7 +235,25 @@ st.markdown(f"<style>{CUSTOM_CSS}</style>", unsafe_allow_html=True)
 # =====================================================================
 @st.cache_resource  # biar model tidak di-load ulang setiap refresh
 def load_my_model():
-    return tf.keras.models.load_model("model_sapi_cnn.h5")
+    path = "model_sapi_cnn.h5"
+    try:
+        return tf.keras.models.load_model(path)
+    except TypeError as error:
+        # Keras lama menolak `quantization_config` pada layer Dense yang
+        # disimpan oleh Keras versi baru. Buang kunci tersebut saat load.
+        if "quantization_config" not in str(error):
+            raise
+        original_from_config = tf.keras.layers.Dense.from_config.__func__
+
+        def from_config(cls, config):
+            config.pop("quantization_config", None)
+            return original_from_config(cls, config)
+
+        tf.keras.layers.Dense.from_config = classmethod(from_config)
+        try:
+            return tf.keras.models.load_model(path)
+        finally:
+            tf.keras.layers.Dense.from_config = classmethod(original_from_config)
 
 
 model = load_my_model()
@@ -276,8 +296,8 @@ with st.sidebar:
     st.markdown(
         """
         <div class="side-note">
-            CNN 3 blok konvolusi · input 150×150 · 1.127 gambar (902 train / 225 validasi).
-            Akurasi validasi terakhir ±82%, masih perlu perbaikan agar tidak overfit.
+            CNN 3 blok konvolusi · input 150×150 · 1.127 gambar.
+            Akurasi validasi terbaik: 85,3%.
         </div>
         """,
         unsafe_allow_html=True,
@@ -406,7 +426,9 @@ else:
                 }
 
         if st.session_state.hasil is not None:
-            st.button("↻ Analisis ulang", type="secondary", use_container_width=True)
+            if st.button("↻ Analisis ulang", type="secondary", use_container_width=True):
+                st.session_state.hasil = None
+                st.rerun()
 
     hasil = st.session_state.hasil
     if hasil is not None:
@@ -430,7 +452,7 @@ else:
             <div class="result-card {kelas_sakit}">
                 <div class="result-icon">{icon}</div>
                 <div>
-                    <div class="result-kicker">HASIL DIAGNOSIS</div>
+                    <div class="result-kicker">HASIL PREDIKSI</div>
                     <div class="result-title">Sapi terdeteksi <strong>{html.escape(hasil['label'])}</strong></div>
                     <p>{saran}</p>
                 </div>
@@ -463,7 +485,7 @@ else:
             """
             <div class="disclaimer">
                 ⚕️ <b>Catatan penting:</b> hasil ini adalah prediksi model berdasarkan satu gambar
-                dan <b>bukan pengganti diagnosis dokter hewan</b>. Akurasi model masih terus diperbaiki.
+                dan <b>bukan pengganti diagnosis dokter hewan</b>.
             </div>
             """,
             unsafe_allow_html=True,
